@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raj Yadav | Digital Profile</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Arial, Helvetica, sans-serif; color: #f5f5f5;
+      background: #101010;
+    }
+    .card {
+      width: 100%; max-width: 440px; padding: 30px 24px;
+      border: 1px solid #383838; border-radius: 24px;
+      background: linear-gradient(145deg, #222, #111);
+      text-align: center; box-shadow: 0 18px 55px #0008;
+    }
+    .photo {
+      width: 142px; height: 142px; object-fit: cover; object-position: center 25%;
+      border-radius: 50%; border: 3px solid #eee; padding: 4px;
+      background: #222;
+    }
+    h1 { margin: 18px 0 6px; font-size: 29px; letter-spacing: .4px; }
+    .role { color: #bdbdbd; margin: 0 0 22px; }
+    .about {
+      color: #d2d2d2; line-height: 1.65; font-size: 14px;
+      margin: 0 auto 24px; max-width: 340px;
+    }
+    .details { text-align: left; border-top: 1px solid #444; }
+    .row {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 13px 2px; border-bottom: 1px solid #333; font-size: 14px;
+    }
+    .label { color: #999; }
+    .value { color: #f5f5f5; text-align: right; overflow-wrap: anywhere; }
+    .social { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 22px 0; }
+    .social span {
+      border: 1px solid #555; border-radius: 30px; padding: 9px 15px;
+      color: #eee; font-size: 13px;
+    }
+    .qr-box { margin-top: 26px; padding-top: 22px; border-top: 1px solid #444; }
+    .qr-box h2 { font-size: 17px; margin: 0 0 8px; }
+    .qr-box p { color: #aaa; font-size: 12px; line-height: 1.5; }
+    input {
+      width: 100%; padding: 12px; border-radius: 9px; border: 1px solid #555;
+      background: #080808; color: white; margin: 8px 0;
+    }
+    button {
+      border: 0; border-radius: 9px; padding: 11px 17px; cursor: pointer;
+      background: #f2f2f2; color: #111; font-weight: bold; margin: 5px;
+    }
+    #qrcode { margin: 16px auto 0; width: fit-content; padding: 10px; background: white; border-radius: 8px; }
+    #qrcode:empty { display: none; }
+    .footer { color: #777; font-size: 11px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="photo" src="profile-photo.webp" alt="Raj Yadav profile photo">
+    <h1>Raj Yadav</h1>
+    <p class="role">BCA Student</p>
+
+    <p class="about">
+      I am a BCA student interested in technology, learning new skills,
+      and building practical projects. I enjoy exploring creative ideas
+      and improving my knowledge through continuous learning.
+    </p>
+
+    <section class="details">
+      <div class="row"><span class="label">Location</span><span class="value">Birgunj, Madhesh Province</span></div>
+      <div class="row"><span class="label">Education</span><span class="value">BCA</span></div>
+      <div class="row"><span class="label">Profession</span><span class="value">Student</span></div>
+    </section>
+
+    <div class="social">
+      <span>Instagram: Raja Yadav</span>
+      <span>LinkedIn: Raj Yadav</span>
+    </div>
+
+    <section class="qr-box">
+      <h2>Generate my profile QR</h2>
+      <p>First publish this page online. Then paste its public website link below to create a QR code that works on other phones.</p>
+      <input id="profileUrl" type="url" placeholder="Paste your published profile URL">
+      <button onclick="makeQR()">Generate QR Code</button>
+      <button onclick="downloadQR()">Download QR</button>
+      <div id="qrcode"></div>
+    </section>
+    <p class="footer">Personal Digital Profile</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    let qr;
+    function makeQR() {
+      const url = document.getElementById('profileUrl').value.trim();
+      const box = document.getElementById('qrcode');
+      if (!url || !/^https?:\/\//i.test(url)) {
+        alert('Please paste your published website link starting with https://');
+        return;
+      }
+      box.innerHTML = '';
+      qr = new QRCode(box, { text: url, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.H });
+    }
+    function downloadQR() {
+      const box = document.getElementById('qrcode');
+      const canvas = box.querySelector('canvas');
+      const img = box.querySelector('img');
+      if (!canvas && !img) {
+        alert('Generate the QR code first.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = 'Raj-Yadav-Profile-QR.png';
+      link.href = canvas ? canvas.toDataURL('image/png') : img.src;
+      link.click();
+    }
+  </script>
+</body>
+</html>
